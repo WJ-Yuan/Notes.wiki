@@ -149,3 +149,167 @@ module.exports = {
 
 npx --no-install commitlint --edit $1
 ```
+
+## 【可选】自动生成 commit 信息以及使用 Emoji
+
+1. 安装相关包
+
+```sh
+npm install @commitlint/cz-commitlint commitizen -D
+```
+
+2. 修改 package.json
+
+在 `package.json` 中 新增以下内容
+
+```json
+{
+  "scripts": {
+    "commit": "git add . && git-cz"
+  },
+  "config": {
+    "commitizen": {
+      "path": "@commitlint/cz-commitlint"
+    }
+  }
+}
+```
+
+3. 修改 commitlint 配置文件
+
+```diff
+module.exports = {
+  rules: {
+    // type 类型定义，表示 git 提交的 type 必须在以下类型范围内
+    'type-enum': [
+      2,
+      'always',
+-      [
+-        'feat', // 新功能 feature
+-        'fix', // 修复 bug
+-        'docs', // 文档注释
+-        'style', // 代码格式(不影响代码运行的变动)
+-        'refactor', // 重构(既不增加新功能，也不是修复bug)
+-        'perf', // 性能优化
+-        'test', // 增加测试
+-        'chore', // 构建过程或辅助工具的变动
+-        'revert', // 回退
+-        'build', // 打包
+-      ],
++      [
++        '✨feat',
++       '🐛fix',
++        '📚docs',
++        '💎style',
++        '📦refactor',
++        '🚀perf',
++        '🚨test',
++        '🛠build',
++        '⚙️ci',
++        '🗑revert',
++      ],
+    ],
+  },
++  prompt: {
++    questions: {
++      type: {
++        description: '选择当前 commit 的类型',
++        enum: {
++          '✨feat': {
++            description: '新功能',
++            title: '✨Features',
++            emoji: '✨',
++          },
++          '🐛fix': {
++            description: '修复bug',
++            title: '🐛Bug Fixes',
++            emoji: '🐛',
++          },
++          '📚docs': {
++            description: '文档更新',
++            title: '📚Documentation',
++            emoji: '📚',
++          },
++          '💎style': {
++            description: '代码风格的更改(空格，逗号，缺少分号等)',
++            title: '💎Styles',
++            emoji: '💎',
++          },
++          '📦refactor': {
++            description: '代码重构(即不修复bug也不增加新功能)',
++            title: '📦Code Refactoring',
++            emoji: '📦',
++          },
++          '🚀perf': {
++            description: '性能提升',
++            title: '🚀Performance Improvements',
++            emoji: '🚀',
++          },
++          '🚨test': {
++            description: '添加测试文件或者更改测试文件',
++            title: '🚨Tests',
++            emoji: '🚨',
++          },
++          '🛠build': {
++            description:
++              '构建系统的更改或新的依赖更新，如webpack、gulp更改或者npm',
++            title: '🛠Builds',
++            emoji: '🛠',
++          },
++          '⚙️ci': {
++            description: 'ci配置的更改，如 travis、gitlab-ci',
++            title: '⚙️Continuous Integrations',
++            emoji: '⚙️',
++          },
++          '🗑revert': {
++            description: '恢复以前的提交（如git revert）',
++            title: '🗑Reverts',
++            emoji: '🗑',
++          },
++        },
++      },
++      scope: {
++        description: '变动访问，模块或者文件名(可skip)',
++      },
++      subject: {
++        description: '写一个简短的描述',
++      },
++      body: {
++        description: '提供更改的详细说明(可skip)',
++      },
++      isBreaking: {
++        description: '是否有破坏性更新',
++      },
++      breakingBody: {
++        description: '破坏性变更的详细描述',
++      },
++      breaking: {
++        description: '破坏性变更的详细描述简短描述',
++      },
++    },
++  },
+};
+```
+
+4. 运行 `yarn commit` 进行选择
+
+## 【可选】增加 changelog
+
+1. 安装 `conventional-changelog-cli` 包
+
+```sh
+npm install conventional-changelog-cli -D
+```
+
+2. `package.json` 增加 script
+
+```json
+{
+  "scripts": {
+    "changelog": "conventional-changelog -p -i CHANGELOG.md -s"
+  }
+}
+```
+
+- 如果是第一次使用并且想要生成之前的所有 `changlog` 可以改为 `conventional-changelog -p -i CHANGELOG.md -s -r 0`。
+- 同时也可以将 `yarn changelog` 的命令放在 `pre-commit` 中，每次提交自动生成 `changelog`。
