@@ -8,7 +8,7 @@
 | 编程语言与编译器 |        |          |      |          |
 | 数学             |        |          |      |          |
 | 英语             |        |          |      |          |
-| Electron         |        |          |      |          |
+| Electron         |        |  [refer](https://www.electronjs.org/zh/docs/latest/api/app)        |      |          |
 | Vue              |        |          |      |          |
 | React            |        |          |      |          |
 | JS, TS           |        |          |      |          |
