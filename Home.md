@@ -13,6 +13,6 @@
 | React            |        |          |      |          |
 | JS, TS           |        |          |      |          |
 | 函数式编程思想   |   Haskell-MOOC     |    [refer](https://csdiy.wiki/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/Haskell-MOOC/)      | 2023/09/01-2023/09/30     |     0%     |
-| Rust             |        |          |      |          |
+| Rust             | [Easy Rust](https://www.youtube.com/playlist?list=PLfllocyHVgsRwLkTAhG0E-2QxCf-ozBkk)     |   [Easy Rust](https://dhghomon.github.io/easy_rust/)         | 2023/07/24-2023/07/30   |          |
 | 云原生           |        |          |      |          |
 | 设计模式|||||
