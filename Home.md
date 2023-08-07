@@ -12,7 +12,7 @@
 | Vue              |        |          |      |          |
 | React            |        |          |      |          |
 | JS, TS           |        |          |      |          |
-| 函数式编程思想   |   https://frontendmasters.com/courses/functional-javascript-v3/    |  https://github.com/MostlyAdequate/mostly-adequate-guide        | 2023/07/31-2023/08/01     |     70%     |
+| 函数式编程思想   |   [course](https://frontendmasters.com/courses/functional-javascript-v3/)    |  [book](https://github.com/MostlyAdequate/mostly-adequate-guide)        | 2023/07/31-2023/08/01     |     70%     |
 | Rust             | [Easy Rust](https://www.youtube.com/playlist?list=PLfllocyHVgsRwLkTAhG0E-2QxCf-ozBkk)     |   [Easy Rust](https://dhghomon.github.io/easy_rust/)         | 2023/07/24-2023/07/30   |    100%      |
 | 云原生           |        |          |      |          |
 | 设计模式|||||
